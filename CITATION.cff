@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying paper."
+title: "Lightweight LSTM-Transformer Prediction Module for Edge-Fog-Cloud Computing"
+authors:
+  - family-names: Yadav
+    given-names: Deepak
+    affiliation: "Indira Gandhi University, Meerpur, Rewari"
+  - family-names: Sheoran
+    given-names: Savita
+    affiliation: "Indira Gandhi University, Meerpur, Rewari"
+version: 1.0.0
+date-released: 2026-07-23
+license: MIT
