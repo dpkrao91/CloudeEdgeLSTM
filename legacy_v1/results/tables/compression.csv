@@ -1,0 +1,4 @@
+variant,params_M,size_MB,avail_r2,latency_ms
+Full FP32,0.133,0.51,0.887,1.3
++ Pruning (40% sparsity),0.08,0.31,0.8504,1.62
++ INT8 quantisation,0.08,0.08,0.8507,1.32

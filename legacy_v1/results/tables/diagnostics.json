@@ -1,0 +1,20 @@
+[
+  {
+    "tier":"edge",
+    "adf_p_raw":4.088161983e-25,
+    "adf_p_diff":0.0,
+    "ljungbox_p_raw":0.0
+  },
+  {
+    "tier":"fog",
+    "adf_p_raw":1.427576728e-26,
+    "adf_p_diff":2.470318499e-30,
+    "ljungbox_p_raw":0.0
+  },
+  {
+    "tier":"cloud",
+    "adf_p_raw":2.720513932e-28,
+    "adf_p_diff":2.383032873e-29,
+    "ljungbox_p_raw":0.0
+  }
+]

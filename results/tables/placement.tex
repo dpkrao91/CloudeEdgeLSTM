@@ -1,0 +1,53 @@
+\begin{table}[h]
+\caption{Trace-driven placement on the test period (open-loop, one-step decisions). proactive[$x$] uses forecasts from $x$; persistence and oracle bracket the value of forecasting.}\label{tab:placement}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Scenario & Policy & Deadline viol. \% & Median lat. ms & p95 lat. ms & Energy J/task & Edge \% & Fog \% & Cloud \% \\
+\midrule
+hetero & local first & 23.61 & 73.7 & 922.08 & 0.22 & 89.46 & 9.71 & 0.83 \\
+hetero & load aware fog & 91.06 & 1116.72 & 3130.8 & 1.73 & 0.0 & 88.11 & 11.89 \\
+hetero & local first load aware & 23.46 & 73.66 & 913.14 & 0.22 & 89.46 & 10.54 & 0.0 \\
+hetero & proactive[persistence] & 23.67 & 73.74 & 927.56 & 0.21 & 89.46 & 7.81 & 2.73 \\
+hetero & proactive[oracle] & 23.67 & 73.73 & 928.15 & 0.21 & 89.46 & 7.64 & 2.91 \\
+hetero & proactive[cnn] & 23.56 & 73.69 & 924.12 & 0.22 & 89.46 & 9.47 & 1.07 \\
+hetero & proactive[lstm] & 23.56 & 73.69 & 924.73 & 0.22 & 89.46 & 9.53 & 1.01 \\
+hetero & proactive[transformer] & 23.57 & 73.69 & 928.15 & 0.22 & 89.46 & 9.54 & 1.0 \\
+hetero & proactive[gnn] & 23.57 & 73.69 & 930.63 & 0.22 & 89.46 & 9.56 & 0.99 \\
+hetero & proactive[cnn lstm] & 23.56 & 73.69 & 924.7 & 0.22 & 89.46 & 9.53 & 1.02 \\
+hetero & proactive[dlinear] & 23.59 & 73.7 & 923.83 & 0.21 & 89.46 & 8.64 & 1.9 \\
+hetero & proactive[patchtst] & 23.61 & 73.71 & 925.22 & 0.21 & 89.46 & 8.37 & 2.17 \\
+hetero & proactive[itransformer] & 23.59 & 73.7 & 923.99 & 0.21 & 89.46 & 8.58 & 1.96 \\
+hetero & proactive[lstm transformer] & 23.57 & 73.69 & 928.29 & 0.22 & 89.46 & 9.57 & 0.97 \\
+nominal & local first & 20.35 & 69.72 & 223.07 & 0.16 & 92.96 & 7.0 & 0.04 \\
+nominal & load aware fog & 84.84 & 577.13 & 2765.11 & 1.46 & 0.0 & 97.66 & 2.34 \\
+nominal & local first load aware & 20.38 & 69.75 & 223.24 & 0.16 & 92.96 & 7.04 & 0.0 \\
+nominal & proactive[persistence] & 20.39 & 69.74 & 223.36 & 0.16 & 92.96 & 6.58 & 0.46 \\
+nominal & proactive[oracle] & 20.39 & 69.73 & 223.37 & 0.16 & 92.96 & 6.47 & 0.57 \\
+nominal & proactive[cnn] & 20.35 & 69.71 & 223.07 & 0.16 & 92.96 & 6.98 & 0.06 \\
+nominal & proactive[lstm] & 20.35 & 69.71 & 223.07 & 0.16 & 92.96 & 6.99 & 0.05 \\
+nominal & proactive[transformer] & 20.35 & 69.71 & 223.07 & 0.16 & 92.96 & 7.0 & 0.04 \\
+nominal & proactive[gnn] & 20.35 & 69.71 & 223.07 & 0.16 & 92.96 & 7.0 & 0.04 \\
+nominal & proactive[cnn lstm] & 20.35 & 69.71 & 223.07 & 0.16 & 92.96 & 6.99 & 0.05 \\
+nominal & proactive[dlinear] & 20.36 & 69.72 & 223.1 & 0.16 & 92.96 & 6.96 & 0.08 \\
+nominal & proactive[patchtst] & 20.37 & 69.72 & 223.22 & 0.16 & 92.96 & 6.84 & 0.2 \\
+nominal & proactive[itransformer] & 20.35 & 69.71 & 223.07 & 0.16 & 92.96 & 6.97 & 0.07 \\
+nominal & proactive[lstm transformer] & 20.35 & 69.71 & 223.07 & 0.16 & 92.96 & 7.0 & 0.04 \\
+overload & local first & 30.03 & 81.17 & 1548.17 & 0.34 & 81.45 & 17.33 & 1.22 \\
+overload & load aware fog & 95.3 & 1362.32 & 3337.02 & 2.02 & 0.0 & 85.98 & 14.02 \\
+overload & local first load aware & 29.96 & 81.16 & 1542.55 & 0.34 & 81.45 & 18.47 & 0.08 \\
+overload & proactive[persistence] & 30.3 & 81.33 & 1563.41 & 0.33 & 81.45 & 13.4 & 5.15 \\
+overload & proactive[oracle] & 30.29 & 81.33 & 1564.59 & 0.33 & 81.45 & 13.28 & 5.27 \\
+overload & proactive[cnn] & 30.06 & 81.17 & 1551.27 & 0.33 & 81.45 & 15.8 & 2.75 \\
+overload & proactive[lstm] & 30.03 & 81.15 & 1549.29 & 0.33 & 81.45 & 16.11 & 2.44 \\
+overload & proactive[transformer] & 30.04 & 81.16 & 1551.5 & 0.33 & 81.45 & 15.99 & 2.56 \\
+overload & proactive[gnn] & 30.07 & 81.17 & 1555.91 & 0.33 & 81.45 & 15.56 & 2.98 \\
+overload & proactive[cnn lstm] & 30.03 & 81.15 & 1548.74 & 0.33 & 81.45 & 16.28 & 2.27 \\
+overload & proactive[dlinear] & 30.14 & 81.21 & 1559.36 & 0.33 & 81.45 & 14.88 & 3.66 \\
+overload & proactive[patchtst] & 30.23 & 81.27 & 1561.32 & 0.33 & 81.45 & 14.06 & 4.49 \\
+overload & proactive[itransformer] & 30.16 & 81.23 & 1559.89 & 0.33 & 81.45 & 14.68 & 3.87 \\
+overload & proactive[lstm transformer] & 30.03 & 81.15 & 1549.28 & 0.33 & 81.45 & 16.24 & 2.3 \\
+\botrule
+\end{tabular}}
+\end{table}

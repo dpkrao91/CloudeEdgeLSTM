@@ -1,0 +1,37 @@
+Baseline,Head,Test,n,p,p_holm,diff
+CNN--LSTM (anchored),avail,Wilcoxon,15,0.0946044921875,0.8514404296875,
+CNN (anchored),avail,Wilcoxon,15,0.93408203125,1.0,
+GNN (T-GCN) (anchored),avail,Wilcoxon,15,0.93408203125,1.0,
+LSTM (anchored),avail,Wilcoxon,15,6.103515625e-05,0.00146484375,
+Transformer (anchored),avail,Wilcoxon,15,0.00115966796875,0.01507568359375,
+Persistence,avail,mean over seeds,3,,,-9.473698740963359e-05
+Seasonal-naive,avail,mean over seeds,3,,,-0.06825458454925097
+ARIMA,avail,mean over seeds,3,,,0.0010832067831619493
+LightGBM (lags),avail,mean over seeds,3,,,0.0014463184362573447
+DLinear,avail,Wilcoxon,15,6.103515625e-05,0.00146484375,
+PatchTST,avail,Wilcoxon,15,0.5994873046875,1.0,
+iTransformer,avail,Wilcoxon,15,6.103515625e-05,0.00146484375,
+CNN--LSTM (anchored),latency,Wilcoxon,15,0.072998046875,0.72998046875,
+CNN (anchored),latency,Wilcoxon,15,6.103515625e-05,0.00146484375,
+GNN (T-GCN) (anchored),latency,Wilcoxon,15,0.00042724609375,0.00640869140625,
+LSTM (anchored),latency,Wilcoxon,15,0.1688232421875,1.0,
+Transformer (anchored),latency,Wilcoxon,15,0.359130859375,1.0,
+Persistence,latency,mean over seeds,3,,,-2.193673983378389
+Seasonal-naive,latency,mean over seeds,3,,,-29.729343724621987
+ARIMA,latency,mean over seeds,3,,,0.020296592231761206
+LightGBM (lags),latency,mean over seeds,3,,,-0.06572367751954644
+DLinear,latency,Wilcoxon,15,6.103515625e-05,0.00146484375,
+PatchTST,latency,Wilcoxon,15,0.0001220703125,0.002197265625,
+iTransformer,latency,Wilcoxon,15,0.0001220703125,0.002197265625,
+CNN--LSTM (anchored),energy,Wilcoxon,15,0.00018310546875,0.0029296875,
+CNN (anchored),energy,Wilcoxon,15,0.063720703125,0.700927734375,
+GNN (T-GCN) (anchored),energy,Wilcoxon,15,0.359130859375,1.0,
+LSTM (anchored),energy,Wilcoxon,15,0.93408203125,1.0,
+Transformer (anchored),energy,Wilcoxon,15,0.01025390625,0.123046875,
+Persistence,energy,mean over seeds,3,,,-0.002455432336293528
+Seasonal-naive,energy,mean over seeds,3,,,-0.03483513148053914
+ARIMA,energy,mean over seeds,3,,,0.00022399341742995044
+LightGBM (lags),energy,mean over seeds,3,,,0.0002821083599603795
+DLinear,energy,Wilcoxon,15,6.103515625e-05,0.00146484375,
+PatchTST,energy,Wilcoxon,15,0.0006103515625,0.008544921875,
+iTransformer,energy,Wilcoxon,15,0.890380859375,1.0,

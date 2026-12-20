@@ -1,0 +1,24 @@
+\begin{table}[h]
+\caption{Persistence-anchored (residual) variants: every encoder model forecasts the change from the last observed value. Adopted from validation evidence; same tuned settings, seeds and test period as Table~\ref{tab:cmp}. Channel models and classical baselines repeated for reference.}\label{tab:anchored}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Model & Avail. RMSE & Avail. $R^2$ & Lat. MAE (ms) & Lat. $R^2$ & En. MAE (J) & En. $R^2$ \\
+\midrule
+ARIMA & 0.0271 $\pm$ 0.0001 & 0.896 $\pm$ 0.009 & 17.415 $\pm$ 1.172 & 0.672 $\pm$ 0.036 & 0.022 $\pm$ 0.001 & 0.433 $\pm$ 0.026 \\
+CNN (anchored) & 0.0282 $\pm$ 0.0001 & 0.886 $\pm$ 0.008 & 17.724 $\pm$ 0.875 & 0.610 $\pm$ 0.043 & 0.022 $\pm$ 0.001 & 0.345 $\pm$ 0.149 \\
+CNN--LSTM (anchored) & 0.0281 $\pm$ 0.0000 & 0.887 $\pm$ 0.007 & 17.595 $\pm$ 1.013 & 0.680 $\pm$ 0.033 & 0.022 $\pm$ 0.001 & 0.414 $\pm$ 0.024 \\
+DLinear & 0.0297 $\pm$ 0.0003 & 0.880 $\pm$ 0.009 & 18.407 $\pm$ 1.199 & 0.653 $\pm$ 0.030 & 0.023 $\pm$ 0.001 & 0.318 $\pm$ 0.018 \\
+GNN (T-GCN) (anchored) & 0.0282 $\pm$ 0.0001 & 0.886 $\pm$ 0.007 & 17.889 $\pm$ 1.014 & 0.648 $\pm$ 0.046 & 0.023 $\pm$ 0.001 & 0.413 $\pm$ 0.023 \\
+LSTM (anchored) & 0.0277 $\pm$ 0.0001 & 0.891 $\pm$ 0.006 & 17.769 $\pm$ 0.908 & 0.682 $\pm$ 0.033 & 0.022 $\pm$ 0.001 & 0.417 $\pm$ 0.024 \\
+LSTM-Transformer (anchored) & 0.0282 $\pm$ 0.0002 & 0.886 $\pm$ 0.008 & 17.535 $\pm$ 1.051 & 0.681 $\pm$ 0.031 & 0.022 $\pm$ 0.001 & 0.422 $\pm$ 0.021 \\
+LightGBM (lags) & 0.0268 $\pm$ 0.0001 & 0.897 $\pm$ 0.008 & 16.906 $\pm$ 1.224 & 0.682 $\pm$ 0.041 & 0.021 $\pm$ 0.001 & 0.426 $\pm$ 0.029 \\
+PatchTST & 0.0282 $\pm$ 0.0003 & 0.888 $\pm$ 0.008 & 17.470 $\pm$ 1.009 & 0.652 $\pm$ 0.034 & 0.022 $\pm$ 0.001 & 0.398 $\pm$ 0.025 \\
+Persistence & 0.0283 $\pm$ 0.0000 & 0.885 $\pm$ 0.009 & 17.286 $\pm$ 0.940 & 0.585 $\pm$ 0.059 & 0.022 $\pm$ 0.001 & 0.055 $\pm$ 0.033 \\
+Seasonal-naive & 0.0965 $\pm$ 0.0046 & -0.154 $\pm$ 0.023 & 36.009 $\pm$ 3.759 & -0.324 $\pm$ 0.090 & 0.044 $\pm$ 0.004 & -0.620 $\pm$ 0.146 \\
+Transformer (anchored) & 0.0277 $\pm$ 0.0003 & 0.890 $\pm$ 0.008 & 17.524 $\pm$ 0.981 & 0.683 $\pm$ 0.030 & 0.022 $\pm$ 0.001 & 0.426 $\pm$ 0.022 \\
+iTransformer & 0.0296 $\pm$ 0.0007 & 0.878 $\pm$ 0.008 & 17.221 $\pm$ 1.039 & 0.662 $\pm$ 0.030 & 0.022 $\pm$ 0.001 & 0.377 $\pm$ 0.021 \\
+\botrule
+\end{tabular}}
+\end{table}

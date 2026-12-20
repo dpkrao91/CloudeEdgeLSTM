@@ -1,0 +1,251 @@
+# =====================================================================
+#  EFC prediction module — revision v2 configuration
+#  Every constant used to build the dataset, train the models and run
+#  the experiments lives here, so the paper can cite one file.
+#  Modes (quick / paper) override parts of this file: see `modes:`.
+# =====================================================================
+
+paths:
+  cache_dir: data/raw            # downloaded public traces (md5-checked)
+  data_dir: data/generated       # emulator outputs (CSV + metadata JSON)
+  results_dir: results           # every table / figure / json written here
+
+# ---------------------------------------------------------------------
+# 1. Public traces (Zenodo 10.5281/zenodo.14564935, CC-BY 4.0)
+# ---------------------------------------------------------------------
+traces:
+  zenodo_record: "14564935"
+  files:
+    google2019:
+      name: instance_usage_grouped_300_seconds_month.csv
+      md5: 08d31b15f3203cd40407bdfb6ca902ea
+    azure2019:
+      name: vm_cpu_readings_month_aggregated_cpu_mem.csv
+      md5: b14d5002a7d2f7e0033a0deae63d2ced
+    alibaba2018:
+      name: machine_usage_days_1_to_8_grouped_300_seconds.csv
+      md5: 6c2312c01f1c4dc4b6863c4402976dee
+  # If the download fails, the code refuses to continue unless this is
+  # true, in which case a clearly-labelled synthetic stand-in is used
+  # (for software testing only, never for paper results).
+  allow_synthetic_standin: false
+
+# ---------------------------------------------------------------------
+# 2. Edge-fog-cloud emulator
+# ---------------------------------------------------------------------
+emulator:
+  days: 30                       # common span of the Google-2019 and Azure-2019 traces
+  interval_s: 300                # scheduling interval (5 min); 60 for the fast-interval study
+  start_time: "2019-05-01 00:00:00"   # label only (traces aligned on relative index)
+  workload_seeds: [0, 1, 2]
+
+  topology:
+    n_edge: 20
+    n_fog: 4
+    edge_to_fog: [0,0,0,0,0, 1,1,1,1,1, 2,2,2,2,2, 3,3,3,3,3]
+
+  edge:
+    cores: 4
+    ghz: 1.5                     # Raspberry-Pi-4 class
+    background_util: 0.05
+    mem_base: 0.25               # fraction of RAM used by OS / sensing stack
+    mem_per_util: 0.45
+    p_idle_w: 2.7                # per node
+    p_max_w: 6.4
+    uplink_mbps: 50              # edge -> parent fog
+    rtt_ms: 2.0
+    radio_tx_w: 1.3              # device radio power while transmitting
+
+  fog:
+    cores: [8, 16, 16, 32]       # heterogeneous fog nodes
+    ghz: 2.4
+    p_idle_w: [60, 100, 100, 180]
+    p_max_w:  [150, 250, 250, 450]
+    background_from: azure2019
+    background_util_min: 0.10    # u_bg = min + span * z(t), z in [0,1] from the trace
+    background_util_span: 0.45
+    mem_from: azure2019
+    mem_base: 0.30
+    mem_span: 0.35
+    uplink_mbps: 500             # fog -> cloud
+    rtt_ms: 6.0                  # edge -> fog round trip
+    bw_background_mean: 0.15     # AR(1) background traffic on the fog uplink
+    bw_background_phi: 0.95
+    bw_background_sd: 0.03
+
+  cloud:
+    servers: 64
+    cores_per_server: 32
+    ghz: 3.0
+    p_idle_w: 110                # per server
+    p_max_w: 280
+    pue: 1.2
+    background_from: google2019
+    background_util_min: 0.25
+    background_util_span: 0.45
+    mem_from: google2019
+    ingress_gbps: 10
+    rtt_ms: 40.0                 # fog -> cloud round trip (added to edge->fog RTT)
+    bw_background_mean: 0.30
+    bw_background_phi: 0.97
+    bw_background_sd: 0.04
+
+  arrivals:                      # per edge node, tasks / s
+    base_rate: 25.0
+    node_scale_sd: 0.25          # log-normal heterogeneity across edge nodes
+    daily_amp: 0.45
+    weekly_amp: 0.15
+    burst_p_on: 0.02             # per-interval probability a burst starts (Markov on/off)
+    burst_p_off: 0.25
+    burst_mult: [1.8, 3.0]       # uniform range of the burst multiplier
+    cycles_mean_g: 0.10          # task demand, G cycles (log-normal)
+    cycles_cv: 0.6
+    mix_sd: 0.04                 # slow AR(1) drift of the task mix (log-scale), shifts mean cycles/size
+    mix_phi: 0.98
+    size_mean_kb: 200            # task input size, KB (log-normal)
+    size_cv: 0.5
+    deadline_ms: [80, 150]       # uniform per task
+
+  unit_task:                     # probe task used to define latency / energy targets
+    cycles_g: 0.10
+    input_kb: 200
+    output_kb: 10
+    deadline_ms: 100
+
+  policy:                        # data-generating placement policy (local-first, overflow)
+    edge_threshold: 0.70
+    fog_threshold: 0.85
+
+  noise:
+    latency_lognormal_sd: 0.05
+    energy_lognormal_sd: 0.03
+    util_sd: 0.01
+
+# ---------------------------------------------------------------------
+# 3. Forecasting problem
+# ---------------------------------------------------------------------
+data:
+  window: 24                     # L (2 h at 5-min steps)
+  horizon: 1
+  test_fraction: 0.20            # FIXED final test period (last 20 % of timeline)
+  val_folds: 3                   # rolling-origin (expanding) validation folds before the test period
+  val_fold_fraction: 0.0667      # each validation block ~2 days
+  differencing: adf              # adf | none | all  (ADF rule fitted on training rows only)
+  adf_alpha: 0.05
+  ljungbox_lag: 24
+
+# ---------------------------------------------------------------------
+# 4. Models (defaults; HPO may override per model)
+# ---------------------------------------------------------------------
+models:
+  deep: [cnn, lstm, transformer, gnn, cnn_lstm, dlinear, patchtst, itransformer, lstm_transformer]
+  classical: [persistence, seasonal_naive, arima, lightgbm]
+  proposed: lstm_transformer
+  defaults:
+    hidden: 64
+    lstm_layers: 2
+    enc_layers: 2
+    heads: 4
+    ff: 128
+    dropout: 0.1
+    cnn_channels: 64
+    kernel: 3
+    patch_len: 4
+    patch_stride: 2
+    dlinear_kernel: 25
+  lightgbm:
+    lags: [1, 2, 3, 6, 12, 24, 288]
+    n_estimators: 400
+    learning_rate: 0.05
+    num_leaves: 31
+  arima:
+    max_p: 3
+    max_q: 2
+    d_from_adf: true
+
+train:
+  epochs: 60
+  batch_size: 64
+  lr: 0.001
+  lr_min: 0.00001
+  weight_decay: 0.01
+  loss_weights: [1.0, 1.0, 1.0]
+  patience: 10
+  train_seeds: [0, 1, 2, 3, 4]
+  device: auto
+
+hpo:
+  enabled: true
+  models: [cnn, lstm, transformer, gnn, cnn_lstm, dlinear, patchtst, itransformer, lstm_transformer]
+  n_random: 10                   # stage 1: random search
+  n_bayes: 10                    # stage 2: TPE (Bayesian) seeded by stage-1 trials
+  epochs: 20
+  folds: [2]                     # indices of validation folds averaged in the objective
+  space:
+    hidden: [32, 64, 128]
+    layers: [1, 2, 3]
+    heads: [2, 4, 8]
+    ff: [64, 128, 256]
+    dropout: [0.0, 0.3]
+    lr: [0.0001, 0.003]
+    weight_decay: [0.00001, 0.1]
+
+# ---------------------------------------------------------------------
+# 5. Analyses
+# ---------------------------------------------------------------------
+sensitivity:                     # evaluated on VALIDATION folds only
+  windows: [6, 12, 18, 24, 36, 48]
+  heads: [1, 2, 4, 8]
+  seeds: [0, 1, 2]
+
+ablation:                        # evaluated on VALIDATION folds; final variants also on test
+  variants: [full, transformer_only, lstm_only, reverse_order, single_task, no_pe, no_weight_decay, diff_all, diff_none, no_demand_features, tier_independent]
+  seeds: [0, 1, 2]
+
+crosstier:
+  shuffle_block: 288             # block length for block-shuffling other tiers' channels
+  repeats: 5
+
+compression:
+  sparsity: 0.40
+  finetune_epochs: 5
+  latency_reps: 200
+  threads: [1, 4]
+
+placement:
+  scenarios:
+    nominal: {arrival_mult: 1.0}
+    overload: {arrival_mult: 1.5}
+    hetero: {arrival_mult: 1.2, fog_cores: [4, 8, 16, 32]}
+  energy_weight_ms_per_j: 50     # cost = latency_ms + w * energy_J
+  capacity_margin: 0.10
+  proactive_low_threshold: 0.50
+  tasks_sampled_per_tier: 200
+
+fast_interval:
+  interval_s: 60
+  days: 30
+  window: 24
+  seasonal_lag: 1440
+  models: [persistence, seasonal_naive, lightgbm, lstm, transformer, itransformer, lstm_transformer]
+
+alibaba:
+  window: 24
+  models: [persistence, seasonal_naive, arima, lightgbm, lstm, transformer, cnn_lstm, itransformer, lstm_transformer]
+
+# ---------------------------------------------------------------------
+# 6. Run modes
+# ---------------------------------------------------------------------
+modes:
+  quick:                          # ~15-30 min on CPU; software check, NOT paper numbers
+    emulator: {workload_seeds: [0]}
+    train: {epochs: 4, train_seeds: [0], patience: 3}
+    hpo: {enabled: false}
+    sensitivity: {windows: [12, 24], heads: [2, 4], seeds: [0]}
+    ablation: {variants: [full, transformer_only, single_task, tier_independent], seeds: [0]}
+    crosstier: {repeats: 2}
+    compression: {finetune_epochs: 1, latency_reps: 30, threads: [1]}
+    fast_interval: {days: 6, models: [persistence, seasonal_naive, lstm_transformer]}
+    alibaba: {models: [persistence, seasonal_naive, lightgbm, lstm_transformer]}
+    models: {deep: [cnn, lstm, transformer, gnn, cnn_lstm, dlinear, patchtst, itransformer, lstm_transformer], classical: [persistence, seasonal_naive, arima, lightgbm]}
+  paper: {}                       # uses everything above (5 train seeds x 3 workload seeds)

@@ -1,0 +1,45 @@
+# Default configuration for the LSTM-Transformer EFC prediction module.
+# All experiments read from this file unless overridden on the command line.
+
+data:
+  csv_path: data/efc_dataset.csv
+  window: 24            # L: past intervals fed to the model (= 2 h at 5-min steps)
+  horizon: 1            # predict next interval (t+1)
+  train_test_ratio: 0.7 # 7:3 chronological split (primary configuration)
+  val_fraction: 0.1     # last 10% of the training portion used for validation
+  # column groups (edge, fog, cloud) x (cpu, mem, bw, latency, power)
+  tiers: [edge, fog, cloud]
+  avail_metrics: [free_cpu, free_mem, free_bw]  # -> availability head (9 outputs)
+  latency_metric: latency                       # -> latency head (3 outputs)
+  power_metric: power                           # -> energy head (3 outputs)
+
+model:
+  name: lstm_transformer   # one of: cnn, lstm, transformer, gnn, cnn_lstm, lstm_transformer
+  lstm_layers: 2
+  lstm_hidden: 64
+  encoder_layers: 2
+  attention_heads: 4
+  ff_dim: 128
+  dropout: 0.1
+  cnn_channels: 64
+  cnn_kernel: 3
+
+train:
+  epochs: 100
+  batch_size: 32
+  lr: 0.001
+  lr_min: 0.00001         # cosine decay floor
+  weight_decay: 0.01      # L2 coefficient (beta)
+  loss_weights: [1.0, 1.0, 0.5]  # (w_avail, w_latency, w_energy)
+  early_stopping_patience: 12
+  seed: 42
+
+compress:
+  prune_sparsity: 0.40    # 40% magnitude pruning
+  prune_finetune_epochs: 10
+  quantize: true          # INT8 dynamic quantisation
+  latency_reps: 100       # forward passes timed for the inference-latency column
+
+hpo:
+  random_trials: 200
+  bayes_trials: 60

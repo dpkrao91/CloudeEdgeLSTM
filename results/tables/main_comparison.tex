@@ -1,0 +1,24 @@
+\begin{table}[h]
+\caption{Test-period forecasting error, mean $\pm$ s.d. over training seeds $\times$ workload seeds (deterministic baselines: over workload seeds). Head metrics are the unweighted mean of the head's series (availability: 9 series; latency, energy: 3 tiers). Uncompressed FP32 models.}\label{tab:cmp}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & Avail. RMSE & Avail. $R^2$ & Lat. MAE (ms) & Lat. $R^2$ & Lat. rel. MAE & En. MAE (J) & En. $R^2$ \\
+\midrule
+Persistence & 0.0283 $\pm$ 0.0000 & 0.885 $\pm$ 0.009 & 17.286 $\pm$ 0.940 & 0.585 $\pm$ 0.059 & 13.3 $\pm$ 0.2\% & 0.022 $\pm$ 0.001 & 0.055 $\pm$ 0.033 \\
+Seasonal-naive & 0.0965 $\pm$ 0.0046 & -0.154 $\pm$ 0.023 & 36.009 $\pm$ 3.759 & -0.324 $\pm$ 0.090 & 27.2 $\pm$ 1.8\% & 0.044 $\pm$ 0.004 & -0.620 $\pm$ 0.146 \\
+ARIMA & 0.0271 $\pm$ 0.0001 & 0.896 $\pm$ 0.009 & 17.415 $\pm$ 1.172 & 0.672 $\pm$ 0.036 & 13.2 $\pm$ 0.3\% & 0.022 $\pm$ 0.001 & 0.433 $\pm$ 0.026 \\
+LightGBM (lags) & 0.0268 $\pm$ 0.0001 & 0.897 $\pm$ 0.008 & 16.906 $\pm$ 1.224 & 0.682 $\pm$ 0.041 & 12.8 $\pm$ 0.3\% & 0.021 $\pm$ 0.001 & 0.426 $\pm$ 0.029 \\
+CNN & 0.0327 $\pm$ 0.0011 & 0.854 $\pm$ 0.011 & 17.388 $\pm$ 1.230 & 0.683 $\pm$ 0.030 & 13.1 $\pm$ 0.4\% & 0.022 $\pm$ 0.001 & 0.433 $\pm$ 0.020 \\
+LSTM & 0.0285 $\pm$ 0.0008 & 0.885 $\pm$ 0.009 & 17.240 $\pm$ 1.163 & 0.690 $\pm$ 0.030 & 13.0 $\pm$ 0.4\% & 0.022 $\pm$ 0.001 & 0.434 $\pm$ 0.022 \\
+Transformer & 0.0279 $\pm$ 0.0010 & 0.889 $\pm$ 0.012 & 17.267 $\pm$ 1.314 & 0.690 $\pm$ 0.030 & 13.0 $\pm$ 0.6\% & 0.022 $\pm$ 0.001 & 0.438 $\pm$ 0.023 \\
+GNN (T-GCN) & 0.0318 $\pm$ 0.0010 & 0.857 $\pm$ 0.013 & 17.732 $\pm$ 1.383 & 0.681 $\pm$ 0.026 & 13.4 $\pm$ 0.6\% & 0.022 $\pm$ 0.001 & 0.427 $\pm$ 0.018 \\
+CNN--LSTM & 0.0300 $\pm$ 0.0008 & 0.873 $\pm$ 0.012 & 17.216 $\pm$ 1.271 & 0.688 $\pm$ 0.031 & 13.0 $\pm$ 0.5\% & 0.022 $\pm$ 0.001 & 0.434 $\pm$ 0.023 \\
+DLinear & 0.0297 $\pm$ 0.0003 & 0.880 $\pm$ 0.009 & 18.407 $\pm$ 1.199 & 0.653 $\pm$ 0.030 & 14.0 $\pm$ 0.4\% & 0.023 $\pm$ 0.001 & 0.318 $\pm$ 0.018 \\
+PatchTST & 0.0282 $\pm$ 0.0003 & 0.888 $\pm$ 0.008 & 17.470 $\pm$ 1.009 & 0.652 $\pm$ 0.034 & 13.3 $\pm$ 0.3\% & 0.022 $\pm$ 0.001 & 0.398 $\pm$ 0.025 \\
+iTransformer & 0.0296 $\pm$ 0.0007 & 0.878 $\pm$ 0.008 & 17.221 $\pm$ 1.039 & 0.662 $\pm$ 0.030 & 13.1 $\pm$ 0.4\% & 0.022 $\pm$ 0.001 & 0.377 $\pm$ 0.021 \\
+LSTM-Transformer & 0.0297 $\pm$ 0.0018 & 0.875 $\pm$ 0.021 & 17.399 $\pm$ 1.506 & 0.685 $\pm$ 0.027 & 13.1 $\pm$ 0.7\% & 0.022 $\pm$ 0.002 & 0.432 $\pm$ 0.021 \\
+\botrule
+\end{tabular}}
+\end{table}

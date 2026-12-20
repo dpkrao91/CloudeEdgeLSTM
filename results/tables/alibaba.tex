@@ -1,0 +1,19 @@
+\begin{table}[h]
+\caption{Real-trace benchmark without emulation: Alibaba cluster trace v2018 (data-centre mean CPU, memory, network in/out), 300-s steps.}\label{tab:alibaba}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcc}
+\toprule
+Model & util RMSE & util $R^2$ \\
+\midrule
+ARIMA & 1.6260 & 0.812 \\
+CNN--LSTM & 1.7156 $\pm$ 0.0536 & 0.786 $\pm$ 0.009 \\
+iTransformer & 1.6852 $\pm$ 0.0071 & 0.798 $\pm$ 0.003 \\
+LightGBM (lags) & 1.7141 & 0.785 \\
+LSTM & 1.7174 $\pm$ 0.0290 & 0.784 $\pm$ 0.007 \\
+LSTM-Transformer & 1.7684 $\pm$ 0.0338 & 0.777 $\pm$ 0.009 \\
+Persistence & 1.8522 & 0.762 \\
+Seasonal-naive & 3.9093 & -2.649 \\
+Transformer & 1.7286 $\pm$ 0.0390 & 0.779 $\pm$ 0.012 \\
+\botrule
+\end{tabular*}
+\end{table}

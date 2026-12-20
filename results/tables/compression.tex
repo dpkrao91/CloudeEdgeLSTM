@@ -1,0 +1,20 @@
+\begin{table}[h]
+\caption{Deployment measurements for every deep model (same pipeline for all). Sizes are serialized state dicts; ``Peak +MB'' is the increase of the process's peak resident memory caused by loading the model and running inference (the PyTorch runtime itself is excluded); latency is the median batch-1 CPU time with one thread on the host given in the text.}\label{tab:size}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+Model & Params & FP32 MB & INT8 MB & Pruned+INT8 MB & Peak +MB FP32 & Peak +MB INT8 & Lat. ms FP32 & Lat. ms INT8 & Avail R2 FP32 & Avail R2 Pruned+INT8 \\
+\midrule
+CNN & 158223 & 0.609 & 0.468 & 0.468 & 5.168 & 8.074 & 0.388 & 0.864 & 0.847 & 0.858 \\
+CNN--LSTM & 191759 & 0.737 & 0.221 & 0.221 & 12.469 & 8.984 & 0.697 & 1.004 & 0.873 & 0.883 \\
+DLinear & 50 & 0.003 & 0.004 & 0.004 & 5.938 & 8.254 & 0.124 & 0.354 & 0.876 & 0.877 \\
+GNN (T-GCN) & 217615 & 0.837 & 0.226 & 0.226 & 7.340 & 9.746 & 1.536 & 1.608 & 0.846 & 0.857 \\
+iTransformer & 102081 & 0.406 & 0.134 & 0.134 & 7.922 & 9.637 & 1.450 & 1.829 & 0.879 & 0.879 \\
+LSTM & 128783 & 0.497 & 0.137 & 0.137 & 10.465 & 7.809 & 0.542 & 0.867 & 0.892 & 0.890 \\
+LSTM-Transformer & 69199 & 0.274 & 0.089 & 0.089 & 13.113 & 10.066 & 0.810 & 1.413 & 0.866 & 0.883 \\
+PatchTST & 151681 & 0.595 & 0.184 & 0.184 & 8.234 & 9.676 & 3.212 & 4.104 & 0.887 & 0.888 \\
+Transformer & 40079 & 0.162 & 0.059 & 0.059 & 6.039 & 8.992 & 0.663 & 0.874 & 0.889 & 0.891 \\
+\botrule
+\end{tabular}}
+\end{table}
